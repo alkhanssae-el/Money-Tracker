@@ -65,3 +65,24 @@ VALUES
 (100, 'Pharmacy', 'expense', '2026-04-12', 5),
 (180, 'Restaurant', 'expense', '2026-04-18', 6),
 (400, 'Freelance work', 'income', '2026-04-25', 1);
+
+SELECT COUNT(*) FROM categories;
+SELECT COUNT(*) FROM transactions;
+
+SELECT * FROM transactions WHERE id = 7;
+
+START TRANSACTION;
+UPDATE transactions SET category_id = 6 WHERE id = 7;
+SELECT * FROM transactions WHERE id = 7;
+COMMIT;
+
+INSERT INTO transactions (amount, description, type, transaction_date, category_id)
+VALUES (10, 'Test row', 'expense', '2026-04-30', 6);
+
+SELECT * FROM transactions WHERE id = 31;
+
+START TRANSACTION;
+DELETE FROM transactions WHERE id = 31;
+COMMIT;
+
+SELECT COUNT(*) FROM transactions;
