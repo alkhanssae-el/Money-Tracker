@@ -64,3 +64,37 @@ LIMIT 5;
 SELECT * FROM transactions
 ORDER BY id DESC
 LIMIT 10;
+
+
+-- US 11: Calculate the total income
+SELECT SUM(type) FROM transactions
+WHERE type = 'income';
+
+-- US 12: Calculate the total expenses
+SELECT SUM(type) FROM transactions
+WHERE type = 'expense';
+
+-- US 13: Calculate current balance
+SELECT SUM(IF(type = 'income', amount , -amount)) AS current_balance FROM transactions;
+
+-- US 14: Calculate total number of transactions
+SELECT COUNT(*) FROM transactions;
+
+-- US 15: Calculate average number of expenses
+SELECT AVG(IF(type = 'expense', amount, NULL)) AS avg_expense FROM transactions;
+
+-- US 16: Identifying the highest expense
+SELECT MAX(IF(type = 'expense', amount, NULL)) AS max_expense FROM transactions;
+
+-- US 17: Identifying the lowest expense
+SELECT MIN(IF(type = 'expense', amount, NULL)) AS max_expense FROM transactions;
+
+-- US 18: Calculating a specific month's total expenses
+SELECT SUM(IF(type = 'expense', amount, NULL)) AS jan_total_expenses FROM transactions
+WHERE MONTH(transaction_date) = 1 
+AND YEAR(transaction_date) = 2026;
+
+-- US 19: Calculating a specific month's total income
+SELECT SUM(IF(type = 'income', amount, NULL)) AS jan_total_expenses FROM transactions
+WHERE MONTH(transaction_date) = 1 
+AND YEAR(transaction_date) = 2026;
